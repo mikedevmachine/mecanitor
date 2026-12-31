@@ -15,8 +15,16 @@
   align-items: center;
   gap: 24px;
   width: 100%;
-  /* 1326px de conteúdo + as duas goteiras = a caixa de 1374px do Figma. */
-  max-width: calc(1326px + 2 * var(--site-gutter));
+  /*
+   * 1326px de conteúdo + as duas goteiras = a caixa de 1374px do Figma a 1440.
+   * A 1920 o desenho abre para 1796px de conteúdo; entre as duas larguras
+   * interpola-se, e trava-se nas pontas.
+   */
+  max-width: clamp(
+    calc(1326px + 2 * var(--site-gutter)),
+    calc(97.9% - 21px),
+    calc(1796px + 2 * var(--site-gutter))
+  );
   margin-inline: auto;
   padding-inline: var(--site-gutter);
   text-align: center;

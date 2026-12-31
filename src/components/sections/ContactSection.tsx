@@ -2,6 +2,7 @@ import React from 'react'
 
 import { MediaImage } from '@/components/MediaImage'
 import { ContactForm, type ContactFormStrings } from '@/components/sections/ContactForm'
+import { SectionSeam } from '@/components/SectionSeam'
 import type { UiStrings } from '@/i18n'
 import type { ContactInfo } from '@/payload-types'
 
@@ -71,6 +72,9 @@ export const ContactSection: React.FC<Props> = ({ contactInfo, strings }) => {
   const locations = contactInfo.locations ?? []
   const whatsapp = contactInfo.whatsapp
 
+  /* Sem mapa próprio de telemóvel, o ecrã pequeno repete o de secretária. */
+  const mobileMap = contactInfo.mapImageMobile ?? contactInfo.mapImage
+
   /*
    * O wa.me só aceita dígitos — o número do CMS vem formatado ("+351 935 344 841").
    * Sem número, cai-se no `url` guardado no global, como até aqui.
@@ -96,13 +100,38 @@ export const ContactSection: React.FC<Props> = ({ contactInfo, strings }) => {
   return (
     <section className={styles.section}>
       <div className={styles.top}>
+        {/*
+          * Dois mapas, um por desenho: o do telemóvel está em retrato, sem as
+          * linhas de chamada e com os pinos de Loures já coloridos. Só um está
+          * visível de cada vez — o que o CSS esconde não chega a ser descarregado,
+          * porque o `next/image` carrega à medida que entra no ecrã.
+          */}
+        {mobileMap ? (
+          /*
+           * A janela recorta; o `.map` é que leva o enquadramento. O desenho
+           * amplia o mapa para lá da janela (ver o módulo CSS), por isso são
+           * precisas duas caixas: o `fill` do next/image preenche sempre 100%
+           * do pai por estilo inline, que uma classe não vence.
+           */
+          <div className={styles.mapViewport}>
+            <div className={styles.map}>
+              <MediaImage
+                className={styles.mapImage}
+                fill
+                media={mobileMap}
+                sizes="(min-width: 640px) 100vw, 157vw"
+              />
+            </div>
+          </div>
+        ) : null}
+
         {contactInfo.mapImage ? (
-          <div className={styles.map}>
+          <div className={styles.mapDesktop}>
             <MediaImage
               className={styles.mapImage}
               fill
               media={contactInfo.mapImage}
-              sizes="(min-width: 1200px) 709px, (min-width: 1024px) 62vw, 100vw"
+              sizes="(min-width: 1200px) 709px, 62vw"
             />
           </div>
         ) : null}
@@ -116,6 +145,16 @@ export const ContactSection: React.FC<Props> = ({ contactInfo, strings }) => {
 
             return (
               <p key={location.id ?? locationIndex}>
+                {/* Repete no texto o pino que o mapa marca com a mesma cor. */}
+                {location.dotColor ? (
+                  <span
+                    aria-hidden="true"
+                    className={styles.dot}
+                    style={{ color: location.dotColor }}
+                  >
+                    {'•'}
+                  </span>
+                ) : null}
                 <strong className={styles.locationName}>{location.name}</strong>
                 <br />
                 {/* A morada inteira é uma só ligação para o mapa. */}
@@ -175,13 +214,13 @@ export const ContactSection: React.FC<Props> = ({ contactInfo, strings }) => {
         </div>
       </div>
 
-      {/* Título interno do design, distinto da costura: risco de 2px a sangrar à direita. */}
-      <div className={styles.formHeading}>
-        <div className={styles.formHeadingInner}>
-          <h2 className={styles.formHeadingLabel}>{contactInfo.formHeading}</h2>
-        </div>
-        <div aria-hidden="true" className={styles.formHeadingRule} />
-      </div>
+      {/* Título interno do design: o mesmo da costura, mas no fluxo da secção. */}
+      <SectionSeam
+        className={styles.formHeading}
+        inFlow
+        label={contactInfo.formHeading}
+        tone="ink"
+      />
 
       <div className={styles.formArea}>
         <ContactForm labels={contactInfo.formLabels ?? {}} strings={formStrings} />

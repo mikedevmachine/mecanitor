@@ -166,6 +166,7 @@ export interface User {
 export interface Media {
   id: number;
   alt: string;
+  prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -386,6 +387,7 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  prefix?: T;
   _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -571,9 +573,17 @@ export interface HomePage {
 export interface ContactInfo {
   id: number;
   mapImage?: (number | null) | Media;
+  /**
+   * Versão em retrato, usada abaixo dos 640px. Vazio, o telemóvel mostra o mapa de cima.
+   */
+  mapImageMobile?: (number | null) | Media;
   locations?:
     | {
         name: string;
+        /**
+         * Hex do ponto que antecede a designação e que repete o pino no mapa (ex.: #2d9e1a). Vazio, não aparece ponto.
+         */
+        dotColor?: string | null;
         addressLines: {
           line: string;
           id?: string | null;
@@ -689,10 +699,12 @@ export interface HomePageSelect<T extends boolean = true> {
  */
 export interface ContactInfoSelect<T extends boolean = true> {
   mapImage?: T;
+  mapImageMobile?: T;
   locations?:
     | T
     | {
         name?: T;
+        dotColor?: T;
         addressLines?:
           | T
           | {

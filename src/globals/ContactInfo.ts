@@ -15,11 +15,30 @@ export const ContactInfo: GlobalConfig = {
       label: 'Mapa',
     },
     {
+      name: 'mapImageMobile',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Mapa (telemóvel)',
+      admin: {
+        description:
+          'Versão em retrato, usada abaixo dos 640px. Vazio, o telemóvel mostra o mapa de cima.',
+      },
+    },
+    {
       name: 'locations',
       type: 'array',
       label: 'Moradas',
       fields: [
         { name: 'name', type: 'text', required: true, localized: true, label: 'Designação' },
+        {
+          name: 'dotColor',
+          type: 'text',
+          label: 'Cor do ponto',
+          admin: {
+            description:
+              'Hex do ponto que antecede a designação e que repete o pino no mapa (ex.: #2d9e1a). Vazio, não aparece ponto.',
+          },
+        },
         {
           name: 'addressLines',
           type: 'array',

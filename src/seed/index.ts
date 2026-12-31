@@ -443,11 +443,22 @@ const run = async () => {
     mapAltEn,
   )
 
+  /*
+   * O telemóvel tem o seu próprio mapa: sem as linhas de chamada do desenho de
+   * secretária e com os pinos de Loures já nas cores que o texto repete.
+   */
+  const mapImageMobile = await upload(
+    'contact/mapa-mobile.png',
+    'Mapa com as instalações da Mecanitor',
+    mapAltEn,
+  )
+
   await payload.updateGlobal({
     slug: 'contact-info',
     locale: 'pt',
     data: {
       mapImage,
+      mapImageMobile,
       locations,
       generalEmailLabel: 'EMAIL GERAL',
       generalEmail: 'geral@mecanitor.com',

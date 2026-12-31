@@ -8,33 +8,48 @@
 
 .section {
   position: relative;
-  padding-top: 80px;
-  padding-bottom: 170px;
+  /*
+   * Sem padding em cima no telemóvel: os 64px de margem de `.blocks` chegam.
+   * Em baixo, abaixo dos 1024px a cunha é mais baixa, logo o fundo encolhe.
+   */
+  padding-bottom: 118px;
   background: var(--color-white);
 }
 
-/* Camada decorativa: é ela que corta, nunca a secção. */
+/*
+ * Camada decorativa: é ela que corta, nunca a secção. Desce 1px para dentro da
+ * secção seguinte, de modo que a cunha cubra por inteiro o píxel da costura —
+ * ver `.wedge`.
+ */
 .wedgeLayer {
   position: absolute;
-  inset: 0;
+  inset: 0 0 -1px;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
 }
 
 /*
- * Triângulo decorativo de 661 × 486 no design de 1440px — 661/1440 = 45.9vw,
- * a mesma convenção das secções irmãs (Serviços 52.85vw/761px, Equipamentos
- * 40vw/551px). Estava em 40vw, que a 1440px dava 576px em vez de 661px e
- * deixava o fim de "EQUIPAMENTOS" a branco sobre branco a partir de ~1180px.
+ * Triângulo decorativo (661 × 486).
+ *
+ * Regra comum às quatro cunhas: abaixo dos 1024px ocupam toda a largura com
+ * 20% da altura natural (o SVG traz `preserveAspectRatio="none"`, por isso
+ * achata sem cortar); a partir dos 1024px ocupam metade do ecrã com a
+ * proporção do SVG.
+ *
+ * Sangra 1px para lá da costura: assenta no fundo da camada, que já desce 1px. Com densidades fraccionárias (Windows a 125%,
+ * muitos Android a 2.625x) a costura cai a meio de um píxel físico; se a cunha
+ * acabasse exactamente nela, o seu bordo e o da secção seguinte eram ambos
+ * suavizados no mesmo píxel e o fundo desta secção espreitava entre os dois
+ * como um fio de 1px. Coberto por inteiro, esse píxel fica da cor certa.
  */
 .wedge {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 45.9vw;
-  max-width: 661px;
-  height: auto;
+  width: 100%;
+  /* 20% da altura que teria a toda a largura. */
+  height: calc(100vw * 486 / 661 * 0.2);
   -webkit-user-select: none;
   user-select: none;
 }
@@ -164,8 +179,28 @@
 }
 
 @media (width >= 1024px) {
+  .section {
+    padding-top: 81px;
+    padding-bottom: 168px;
+  }
+
+  .wedge {
+    width: 50%;
+    height: auto;
+  }
+
+  /*
+   * Lado a lado, a imagem estica à altura da coluna de texto, como no Figma
+   * (709 × 559 ao lado de 399 × 559). Pelo formato do CMS a moldura ficava mais
+   * baixa do que o texto ao lado; agora esse formato só serve de altura mínima.
+   */
   .block {
     flex-direction: row;
+    align-items: stretch;
+  }
+
+  .frame {
+    height: 100%;
   }
 
   /* Larguras do design de 1440px, conforme o lado em que a imagem fica. */
@@ -177,3 +212,4 @@
     width: 399px;
   }
 }
+

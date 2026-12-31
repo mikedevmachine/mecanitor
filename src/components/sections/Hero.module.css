@@ -34,11 +34,14 @@
   opacity: 0.9;
 }
 
-/* Faixa de 159px que escurece o fundo e liga o hero à secção Serviços. */
+/*
+ * Faixa de 159px que escurece o fundo e liga o hero à secção Serviços. Como a
+ * cunha, desce 1px para dentro da secção seguinte — ver `.wedge`.
+ */
 .fade {
   position: absolute;
   right: 0;
-  bottom: 0;
+  bottom: -1px;
   left: 0;
   height: 159px;
   background: linear-gradient(to top, var(--color-black), transparent);
@@ -46,16 +49,25 @@
 }
 
 /*
- * Cunha preta em degradé no canto inferior esquerdo. O SVG tem 527 × 431 de
- * origem mas o Figma coloca-a a 518.36 × 431 (node 1:45) — como o ficheiro traz
- * `preserveAspectRatio="none"`, basta fixar as duas medidas no passo desktop.
+ * Cunha preta em degradé no canto inferior esquerdo (527 × 431).
+ * Regra comum às quatro cunhas: abaixo dos 1024px ocupam toda a largura com
+ * 20% da altura natural (o SVG traz `preserveAspectRatio="none"`, por isso
+ * achata sem cortar); a partir dos 1024px ocupam metade do ecrã com a
+ * proporção do SVG.
+ *
+ * Sangra 1px para lá da costura. Com densidades fraccionárias (Windows a 125%,
+ * muitos Android a 2.625x) a costura cai a meio de um píxel físico; se a cunha
+ * acabasse exactamente nela, o seu bordo e o da secção seguinte eram ambos
+ * suavizados no mesmo píxel e o fundo desta secção espreitava entre os dois
+ * como um fio de 1px. Coberto por inteiro, esse píxel fica da cor certa.
  */
 .wedge {
   position: absolute;
-  bottom: 0;
+  bottom: -1px;
   left: 0;
-  width: 40vw;
-  height: auto;
+  width: 100%;
+  /* 20% da altura que teria a toda a largura. */
+  height: calc(100vw * 431 / 527 * 0.2);
   pointer-events: none;
 }
 
@@ -81,14 +93,14 @@
 }
 
 @media (width >= 1024px) {
+  .wedge {
+    width: 50%;
+    height: auto;
+  }
+
   .hero {
     height: 753px;
     min-height: 0;
-  }
-
-  .wedge {
-    width: 518px;
-    height: 431px;
   }
 
   /* No Figma a assinatura fica 13px acima da linha de base do título. */

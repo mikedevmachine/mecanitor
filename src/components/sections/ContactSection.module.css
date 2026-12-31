@@ -8,8 +8,8 @@
 
 .section {
   position: relative;
-  padding-top: 80px;
-  padding-bottom: 120px;
+  padding-top: 40px;
+  padding-bottom: 118px;
   background: var(--color-yellow);
 }
 
@@ -20,23 +20,56 @@
   padding-inline: var(--site-gutter);
 }
 
+/*
+ * Telemóvel: transcrição do frame `Mapa Mobile` (640x1377) do Figma. As medidas
+ * do desenho vêm em vw sobre essa largura — 24px de texto num ecrã de 640 — para
+ * que as mudanças de linha das moradas sejam as desenhadas em vez de dependerem
+ * da largura do telefone. Aos 640px tudo volta ao desenho de secretária.
+ */
 .top {
   composes: container;
 
   display: flex;
   flex-direction: column;
+  /* O mapa sangra de margem a margem; a goteira passa para o bloco de texto. */
+  padding-inline: 0;
+  gap: 8.906vw;
   margin-top: 64px;
 }
 
 /*
  * A caixa de conteúdo só chega aos 1152px a partir dos 1200px de viewport, por
  * isso as colunas são fluidas: a 1024px comprimem-se em vez de serem cortadas.
+ *
+ * Há duas caixas de mapa porque há dois mapas: a janela em retrato do telemóvel
+ * e a faixa larga de secretária. Alterna-se a visibilidade nos 640px.
  */
-.map {
+.mapViewport {
   position: relative;
   flex-shrink: 0;
   width: 100%;
-  height: 280px;
+  aspect-ratio: 640 / 781;
+  overflow: hidden;
+}
+
+/*
+ * O desenho não encaixa o mapa na janela: amplia-o e desloca-o, de maneira a
+ * centrar Lisboa e os dois pinos e a deixar cair Setúbal e Santarém nos lados.
+ * Os números são os do Figma (156.31% x 130.87%, a 3.43% / -15.82%).
+ */
+.map {
+  position: absolute;
+  top: -15.82%;
+  left: 3.43%;
+  width: 156.31%;
+  height: 130.87%;
+}
+
+.mapDesktop {
+  position: relative;
+  flex-shrink: 0;
+  display: none;
+  width: 100%;
 }
 
 .mapImage {
@@ -48,12 +81,22 @@
 .details {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  /* Linha em branco de 20px entre blocos, no desenho. */
+  gap: 3.125vw;
   width: 100%;
+  /* 59px de goteira sobre os 640px do frame. */
+  padding-inline: 9.219vw;
   color: var(--color-black);
-  font-size: 20px;
+  /* 24px sobre 640px, travado para não ficar ilegível num ecrã estreito. */
+  font-size: clamp(13px, 3.75vw, 24px);
   line-height: normal;
-  padding-top: 96px;
+}
+
+/* O ponto repete, antes da designação, a cor do pino no mapa. */
+.dot {
+  font-size: 1.5em;
+  line-height: 0;
+  margin-right: 0.2em;
 }
 
 .locationName {
@@ -94,7 +137,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  /* 9px sobre os 640px do desenho. */
+  gap: 1.406vw;
+  /* O desenho abre 30px antes da linha do WhatsApp, contra 20px entre moradas. */
+  margin-top: 1.563vw;
 }
 
 .whatsappPrefix {
@@ -105,70 +151,86 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 119px;
-  height: 30px;
+  /* 142x36 sobre os 640px do desenho. */
+  width: clamp(119px, 22.188vw, 142px);
+  height: clamp(30px, 5.625vw, 36px);
   border-radius: 5px;
   background: var(--color-whatsapp);
   color: var(--color-white);
-  font-size: 20px;
+  font-size: clamp(13px, 3.75vw, 24px);
   font-weight: 700;
   line-height: 1;
 }
 
-/*
- * Título interno "Fale connosco" — mesma técnica da costura: o risco de 2px
- * corre sobre a linha de base do texto e sangra até à margem direita.
- */
+/* Título interno "Fale connosco": é um `SectionSeam` no fluxo; aqui só o espaço. */
 .formHeading {
-  --content-left: max(var(--site-gutter), calc((100% - var(--site-width)) / 2));
-
-  position: relative;
   margin-top: 80px;
-}
-
-.formHeadingInner {
-  composes: container;
-}
-
-.formHeadingLabel {
-  color: var(--color-ink);
-  font-size: 32px;
-  font-style: italic;
-  font-weight: 300;
-  line-height: 1;
-  text-transform: uppercase;
-  /* Baixa o texto 0.22em para pousar a linha de base sobre o risco. */
-  transform: translateY(0.22em);
-}
-
-.formHeadingRule {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: calc(var(--content-left) + var(--rule-offset));
-  height: var(--rule-thickness);
-  background: var(--color-ink);
 }
 
 .formArea {
   composes: container;
 
+  /*
+   * Mesma caixa de 1152px do resto da página em qualquer largura. O frame de
+   * 1920 abre o formulário para 1564px, mas isso descola-o do conteúdo.
+   */
   margin-top: 40px;
 }
 
+/*
+ * Acima do telemóvel volta tudo ao desenho anterior: faixa larga de mapa sem
+ * ampliação, goteira no contentor e medidas fixas em vez de proporcionais.
+ */
 @media (width >= 640px) {
-  .map {
+  .top {
+    padding-inline: var(--site-gutter);
+    gap: 0;
+  }
+
+  /*
+   * O tablet fica com o mapa do telemóvel — é o que não tem linhas de chamada —
+   * mas na faixa larga de sempre: em retrato, a 768px, o mapa comia o ecrã.
+   */
+  .mapViewport {
+    aspect-ratio: auto;
     height: 420px;
   }
-}
 
-@media (width >= 768px) {
-  .formHeadingLabel {
-    font-size: 48px;
+  .map {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .details {
+    gap: 30px;
+    padding-inline: 0;
+    padding-top: 96px;
+    font-size: 20px;
+  }
+
+  /* Os pontos coloridos são do desenho de telemóvel. */
+  .dot {
+    display: none;
+  }
+
+  .whatsapp {
+    gap: 10px;
+    margin-top: 0;
+  }
+
+  .whatsappButton {
+    width: 119px;
+    height: 30px;
+    font-size: 20px;
   }
 }
 
 @media (width >= 1024px) {
+  .section {
+    padding-top: 81px;
+  }
+
   .top {
     flex-direction: row;
     align-items: flex-start;
@@ -176,7 +238,13 @@
     margin-top: 80px;
   }
 
-  .map {
+  /* Só a partir das duas colunas entra o mapa de secretária. */
+  .mapViewport {
+    display: none;
+  }
+
+  .mapDesktop {
+    display: block;
     width: 61.5%;
     height: 724px;
   }
