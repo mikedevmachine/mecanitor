@@ -11,15 +11,20 @@
 
 .services {
   position: relative;
-  padding-top: 80px;
-  padding-bottom: 170px;
+  /* Abaixo dos 1024px a cunha é mais baixa, logo o fundo também encolhe. */
+  padding-top: 81px;
+  padding-bottom: 118px;
   background: var(--color-ink);
 }
 
-/* Camada recortada: só o que é decorativo entra aqui, nunca a costura. */
+/*
+ * Camada recortada: só o que é decorativo entra aqui, nunca a costura. Passa
+ * 1px para lá de cada bordo da secção, para que o fade (em cima) e a cunha (em
+ * baixo) cubram por inteiro o píxel da costura — ver `.wedge`.
+ */
 .decor {
   position: absolute;
-  inset: 0;
+  inset: -1px 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
@@ -36,17 +41,26 @@
 }
 
 /*
- * Cunha branca decorativa ancorada ao canto inferior esquerdo (761 × 552 no
- * design). Desce 1px abaixo do limite, como no Figma, para o recorte não deixar
- * um fio de fundo entre a cunha e a secção seguinte.
+ * Cunha branca decorativa ancorada ao canto inferior esquerdo (761 × 552).
+ *
+ * Regra comum às quatro cunhas: abaixo dos 1024px ocupam toda a largura com
+ * 20% da altura natural (o SVG traz `preserveAspectRatio="none"`, por isso
+ * achata sem cortar); a partir dos 1024px ocupam metade do ecrã com a
+ * proporção do SVG.
+ *
+ * Sangra 1px para lá da costura: assenta no fundo de `.decor`, que já desce 1px. Com densidades fraccionárias (Windows a 125%,
+ * muitos Android a 2.625x) a costura cai a meio de um píxel físico; se a cunha
+ * acabasse exactamente nela, o seu bordo e o da secção seguinte eram ambos
+ * suavizados no mesmo píxel e o fundo desta secção espreitava entre os dois
+ * como um fio de 1px. Coberto por inteiro, esse píxel fica da cor certa.
  */
 .wedge {
   position: absolute;
-  bottom: -1px;
+  bottom: 0;
   left: 0;
-  width: 52.85vw;
-  max-width: 761px;
-  height: auto;
+  width: 100%;
+  /* 20% da altura que teria a toda a largura. */
+  height: calc(100vw * 552 / 761 * 0.2);
 }
 
 .content {
@@ -76,6 +90,15 @@
 }
 
 @media (width >= 1024px) {
+  .services {
+    padding-bottom: 168px;
+  }
+
+  .wedge {
+    width: 50%;
+    height: auto;
+  }
+
   .grid {
     grid-template-columns: repeat(3, 1fr);
   }

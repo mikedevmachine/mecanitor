@@ -152,6 +152,8 @@ export const servicesEn: Record<
   'sheet-metal-bending': {
     title: 'Sheet Metal Bending',
     alt: 'Bent sheet metal part',
+    intro:
+      'Using the latest generation of laser cutting technology, we work sheet metal with speed, repeatability and extremely tight tolerances. The result is clean edges with no thermal distortion, ready for high-precision assembly.',
     gallery: [
       {
         alt: 'Restaurant counter with textured panel wall cladding',

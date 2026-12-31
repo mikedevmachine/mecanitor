@@ -53,12 +53,21 @@
   transform: translateY(-8px) rotate(-45deg);
 }
 
+/*
+ * O painel arranca no topo da faixa (e não por baixo dela) e pinta o fundo das
+ * duas: com a faixa e o painel em caixas separadas, ambas a 95%, a junta aos
+ * 137px caía a meio de um píxel físico em densidades fraccionárias (Windows a
+ * 125%, Android a 2.625x), os dois bordos eram suavizados no mesmo píxel e o
+ * que está por trás espreitava num fio claro por cima da lista. O logótipo
+ * (z-index 10) e o botão (z-index 30) continuam por cima.
+ */
 .panel {
   position: absolute;
-  top: 100%;
+  top: 0;
   right: 0;
   left: 0;
   display: none;
+  padding-top: var(--header-strip);
   background: color-mix(in srgb, var(--color-ink) 95%, transparent);
 }
 

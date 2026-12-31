@@ -13,9 +13,19 @@
  * transbordava para baixo e o título caía para dentro da secção seguinte.
  */
 .seam {
+  /*
+   * O título alinha com a caixa de conteúdo em qualquer largura, como no
+   * desenho de 1440. O de 1920 prende-o a 144px da margem, mas isso descola-o
+   * do conteúdo — são as cunhas que crescem com o ecrã para o acompanhar.
+   */
   --content-left: max(var(--site-gutter), calc((100% - var(--site-width)) / 2) - 6px);
   position: absolute;
-  height: 53px;
+  /*
+   * A altura anda a par do corpo do título: 35px para os 32px do telemóvel,
+   * 53px para os 48px a partir dos 768px. O risco assenta no fundo da faixa, de
+   * modo que uma altura grande de mais para a letra abria folga entre os dois.
+   */
+  height: 35px;
   right: 0;
   bottom: 0;
   left: 0;
@@ -24,9 +34,18 @@
   pointer-events: none;
 }
 
+/* Variante no fluxo: mesma faixa e mesmo risco, mas ocupa lugar na secção. */
+.inFlow {
+  position: relative;
+}
+
 .inner {
   display: flex;
-  /* Ecrãs estreitos: a assinatura fica por cima do título. */
+  /*
+   * Abaixo dos 1024px empilha invertido: a pilha arranca do fundo da faixa, o
+   * título fica pousado no risco e a assinatura cresce para cima, sem cair
+   * para dentro da secção seguinte.
+   */
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
@@ -48,7 +67,6 @@
 }
 
 .aside {
-  order: -1;
   min-width: 0;
 }
 
@@ -86,6 +104,10 @@
 }
 
 @media (width >= 768px) {
+  .seam {
+    height: 53px;
+  }
+
   .label {
     font-size: 48px;
   }
@@ -100,6 +122,5 @@
 
   .aside {
     flex: 1;
-    order: 0;
   }
 }

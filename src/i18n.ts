@@ -56,7 +56,7 @@ export const ui = {
     formSuccess: 'Mensagem enviada. Entraremos em contacto brevemente.',
     formFilesChosen: (count: number) =>
       count === 1 ? '1 ficheiro escolhido' : `${count} ficheiros escolhidos`,
-    formFileHint: 'Até 5 ficheiros, 8 MB cada.',
+    formFileHint: 'Até 5 ficheiros, 3 MB cada e 4 MB no total.',
     serviceNav: 'Navegação entre serviços',
     previousService: 'Serviço anterior',
     nextService: 'Serviço seguinte',
@@ -102,7 +102,7 @@ export const ui = {
     formSuccess: 'Message sent. We will get back to you shortly.',
     formFilesChosen: (count: number) =>
       count === 1 ? '1 file selected' : `${count} files selected`,
-    formFileHint: 'Up to 5 files, 8 MB each.',
+    formFileHint: 'Up to 5 files, 3 MB each and 4 MB in total.',
     serviceNav: 'Service navigation',
     previousService: 'Previous service',
     nextService: 'Next service',

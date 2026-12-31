@@ -208,6 +208,9 @@ export const services: {
     slug: 'sheet-metal-bending',
     file: 'services/quinagem-chapa.jpg',
     alt: 'Peça em chapa quinada',
+    // O design repete aqui o parágrafo do Corte Laser de Chapa; fica igual por decisão do cliente.
+    intro:
+      'Utilizando tecnologia de corte laser de última geração, transformamos chapas metálicas com velocidade, repetibilidade e tolerâncias extremamente reduzidas. Garantimos arestas limpas, sem deformações térmicas, preparadas para montagens de alta precisão.',
     gallery: [
       {
         file: 'services/sheet-metal-bending/01.jpg',
@@ -695,6 +698,7 @@ export const tagline = [
 export const locations = [
   {
     name: 'Mecanitor Lda - Ferro',
+    dotColor: '#2d9e1a',
     addressLines: [
       { line: 'Rua Principal Quinta do Azoguete Lote 67 S/N' },
       { line: 'Bairro de São José' },
@@ -705,6 +709,7 @@ export const locations = [
   },
   {
     name: 'Mecanitor Lda - Laser e Inox',
+    dotColor: '#c80f07',
     addressLines: [
       { line: 'Rua Sol Nascente 7 - Armazém AA Centro Empresarial Quinta da Bela Vista,' },
       { line: '2660-009 Frielas' },

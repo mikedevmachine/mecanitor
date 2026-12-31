@@ -56,6 +56,24 @@
 }
 
 /*
+ * Com o painel da navegação aberto, a textura sai e fica a tinta quase opaca
+ * do painel, que sobe até ao topo da faixa e pinta as duas numa só caixa (ver
+ * `.panel` no MobileNav) — a faixa não pinta nada, senão voltava a haver junta.
+ * Quem manda é o `aria-expanded` do botão — o estado vive dentro do
+ * `MobileNav`, que é filho desta faixa, e o `:has()` evita ter de o içar até
+ * aqui e tornar o cabeçalho um Client Component.
+ *
+ * Limitado ao intervalo em que o painel existe: o `MobileNav` desaparece aos
+ * 1024px sem fechar o painel, e sem este limite uma mudança de tamanho com o
+ * menu aberto deixava a faixa sem textura no desktop.
+ */
+@media (width < 1024px) {
+  .strip:has(button[aria-expanded='true']) {
+    background-image: none;
+  }
+}
+
+/*
  * Linha da navegação de desktop — lista de links + selector de idioma.
  * Só a partir de 1024px; abaixo disso manda o MobileNav.
  */
