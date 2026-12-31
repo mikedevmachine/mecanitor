@@ -1,0 +1,13 @@
+.mec-field{margin:0 0 20px}.mec-label{font-weight:600;margin-bottom:6px}
+.mec-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mec-cell{display:block;position:relative}.mec-cell input[type=text],.mec-cell textarea,.mec-cell select{width:100%}
+.mec-tag{display:inline-block;font-size:11px;font-weight:600;color:#50575e;margin-bottom:2px}
+.mec-image img{display:block;max-width:220px;max-height:160px;margin-bottom:6px;background:#dcdcde}
+.mec-image img[hidden]{display:none}
+.mec-section{background:#fff;border:1px solid #c3c4c7;padding:0 20px;margin:16px 0;max-width:1100px}
+.mec-section summary{font-size:15px;font-weight:600;padding:14px 0;cursor:pointer}
+.mec-row{border:1px solid #c3c4c7;background:#fff;margin-bottom:6px}
+.mec-row>header{display:flex;align-items:center;gap:10px;padding:6px 10px;cursor:move;background:#f6f7f7}
+.mec-row>header img{width:48px;height:48px;object-fit:cover;background:#dcdcde}
+.mec-row>header .mec-name{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:500}
+.mec-row .mec-body{padding:12px}.mec-row .mec-remove{color:#b32d2e}

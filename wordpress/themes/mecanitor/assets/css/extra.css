@@ -1,0 +1,13 @@
+/* Complementos ao CSS original: o que o Next.js fazia sozinho e as páginas simples do WordPress. */
+.mec-fill{position:absolute;inset:0;width:100%;height:100%}
+[hidden]{display:none!important}
+.mec-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.mec-privacy{text-decoration:underline}
+.admin-bar .SiteHeader-header{top:32px}
+@media (max-width:782px){.admin-bar .SiteHeader-header{top:46px}}
+.mec-page{min-height:70vh}
+.mec-prose{position:relative;max-width:calc(840px + 2*var(--site-gutter));margin:0 auto;padding:48px var(--site-gutter);background:var(--color-white);line-height:1.6}
+.mec-prose>*+*{margin-top:1em}
+.mec-prose h2,.mec-prose h3{color:var(--color-ink);margin-top:1.6em}
+.mec-prose a{color:var(--color-ink);text-decoration:underline}
+.mec-prose ul,.mec-prose ol{padding-left:1.4em;list-style:revert}
